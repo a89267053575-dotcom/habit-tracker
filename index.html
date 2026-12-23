@@ -92,7 +92,6 @@
   .panel{background:linear-gradient(160deg,var(--panel-a),var(--panel-b));
     border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 30px var(--shadow)}
 
-  /* шапка */
   .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
   .brand{display:flex;align-items:center;gap:10px}
   .brand-badge{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
@@ -103,12 +102,10 @@
   .date-chip{font-size:11.5px;font-weight:600;color:var(--dim);border:1px solid var(--line);
     padding:7px 12px;border-radius:999px;text-transform:capitalize;background:var(--row-bg)}
 
-  /* приветствие */
   .hello{margin:2px 2px 14px}
   .hello-text{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:.3px;line-height:1.3}
   .hello-sub{margin-top:6px;font-size:12.5px;color:var(--dim)}
 
-  /* табло дня */
   .score{display:flex;align-items:center;gap:18px;box-shadow:0 14px 34px var(--shadow)}
   .ring-wrap{position:relative;width:74px;height:74px;flex:none}
   .ring-wrap svg{transform:rotate(-90deg)}
@@ -121,9 +118,38 @@
   .score-label{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--dim);margin-top:6px}
   .score-flames{margin-top:9px;font-size:13px;font-weight:600;color:var(--amber)}
 
-  /* неделя */
-  .week{margin-top:12px}
-  .week-head{display:flex;justify-content:space-between;align-items:baseline}
+  .heat-head{cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .heat-head:hover .heat-chevron{color:var(--accent)}
+  .heat-title-group{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+  .heat-chevron{display:inline-block;color:var(--dim);font-size:12px;transition:transform .25s, color .2s;flex:none}
+  .heat-summary{display:flex;align-items:center;gap:8px;flex:none}
+  .toggle-hint{font-size:9px;color:var(--faint);font-weight:700;text-transform:uppercase;
+    letter-spacing:.06em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);
+    background:var(--row-bg);transition:opacity .2s, color .2s;white-space:nowrap;flex:none}
+  #weekPanel .toggle-hint::before,
+  #heatPanel .toggle-hint::before,
+  #helpPanel .toggle-hint::before,
+  #reminderPanel .toggle-hint::before{content:'свернуть'}
+  #weekPanel.collapsed .toggle-hint::before,
+  #heatPanel.collapsed .toggle-hint::before,
+  #helpPanel.collapsed .toggle-hint::before,
+  #reminderPanel.collapsed .toggle-hint::before{content:'развернуть'}
+  #weekPanel.collapsed .toggle-hint,
+  #heatPanel.collapsed .toggle-hint,
+  #reminderPanel.collapsed .toggle-hint{opacity:.55;color:var(--accent);border-color:var(--mint-line)}
+
+  .collapsible-wrap{overflow:hidden;opacity:1;
+    transition:max-height .35s ease, opacity .25s ease, margin-top .25s ease}
+  #weekPanel .collapsible-wrap{max-height:220px}
+  #heatPanel .collapsible-wrap{max-height:400px}
+  #helpPanel .collapsible-wrap{max-height:5000px}
+  #reminderPanel .collapsible-wrap{max-height:300px}
+  #weekPanel.collapsed .collapsible-wrap,
+  #heatPanel.collapsed .collapsible-wrap,
+  #helpPanel.collapsed .collapsible-wrap,
+  #reminderPanel.collapsed .collapsible-wrap{max-height:0;opacity:0;margin-top:0}
+  .collapsed .heat-chevron{transform:rotate(-90deg)}
+
   .week-title{font-size:13px;font-weight:700}
   .week-sum{font-size:11.5px;color:var(--dim);font-weight:600}
   .bars{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:14px}
@@ -136,7 +162,16 @@
   .bar-d{margin-top:6px;font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
   .bar-col.today .bar-d{color:var(--amber)}
 
-  /* ввод и выбор */
+  .heatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
+  .heat-cell{aspect-ratio:1;border-radius:4px;background:var(--track)}
+  .heat-cell.today{box-shadow:0 0 0 2px var(--amber)}
+
+  .help-body{padding:14px 2px 2px}
+  .help-section{margin-bottom:14px}
+  .help-section:last-child{margin-bottom:0}
+  .help-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+  .help-text{font-size:12.5px;color:var(--dim);line-height:1.55}
+
   .sec-label{display:flex;justify-content:space-between;align-items:center;
     margin:24px 3px 9px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--dim)}
   .count-pill{background:var(--mint-soft);color:var(--accent);border:1px solid var(--mint-line);
@@ -161,7 +196,12 @@
   .pick-btn:hover,.pick-btn:active{background:var(--mint-soft);border-style:solid;transform:translateY(-1px)}
   .note{margin-top:8px;font-size:11.5px;color:var(--dim)}
 
-  /* мотивация */
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 3px 8px}
+  .filter-chip{padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+    background:var(--row-bg);font:600 12px var(--body);color:var(--dim);
+    cursor:pointer;transition:.2s;white-space:nowrap}
+  .filter-chip.active{background:linear-gradient(145deg,#8df5bd,#3ecf8e);color:#06281a;border-color:transparent}
+
   .quote{display:flex;align-items:flex-start;gap:11px;width:100%;margin-top:14px;padding:13px 15px;
     border-radius:16px;border:1px solid var(--quote-line);background:var(--quote-bg);
     cursor:pointer;text-align:left;transition:transform .15s, background .2s}
@@ -173,16 +213,20 @@
   .quote.swap .quote-refresh{transform:rotate(360deg)}
   @keyframes qSwap{from{opacity:0;transform:translateY(6px)}}
 
-  /* карточки привычек */
-  .habit{display:flex;align-items:center;gap:13px;padding:13px 14px;margin-top:10px;
+  .habit{display:flex;align-items:center;gap:10px;padding:13px 12px;margin-top:10px;
     background:linear-gradient(160deg,var(--card-a),var(--card-b));border:1px solid var(--line);border-radius:18px;
-    cursor:pointer;user-select:none;transition:border-color .25s, box-shadow .25s, transform .12s}
+    cursor:pointer;user-select:none;transition:border-color .25s, box-shadow .25s, transform .12s, opacity .25s}
   .habit:active{transform:scale(.985)}
   .habit.enter{animation:cardIn .4s cubic-bezier(.2,.9,.3,1.2) backwards}
   @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
   .habit.leaving{animation:cardOut .25s ease forwards;pointer-events:none}
   @keyframes cardOut{to{opacity:0;transform:translateX(34px) scale(.94)}}
   .habit.done{border-color:var(--mint-line);box-shadow:0 8px 24px var(--mint-soft)}
+  .habit.skipped{border-style:dashed;border-color:var(--amber-line)}
+  .habit.unscheduled{opacity:.68}
+  .habit.paused{opacity:.72;border-style:dashed;border-color:var(--sky)}
+  .habit.paused .check{opacity:.45}
+  .habit.negative.done{border-color:rgba(138,210,255,.45);box-shadow:0 8px 24px rgba(138,210,255,.18)}
 
   .check{width:32px;height:32px;flex:none;border-radius:50%;cursor:pointer;
     border:2px solid var(--mint-line);background:transparent;display:grid;place-items:center;
@@ -192,24 +236,45 @@
   .habit.done .check{background:linear-gradient(145deg,#8df5bd,#3ecf8e);border-color:transparent;
     box-shadow:0 0 0 4px var(--mint-soft), 0 5px 16px var(--mint-glow);animation:pop .35s ease}
   .habit.done .check polyline{animation:draw .35s ease forwards .05s}
+  .habit.negative.done .check{background:linear-gradient(145deg,#a8e0ff,#5fb8f0);box-shadow:0 0 0 4px rgba(138,210,255,.2), 0 5px 16px rgba(138,210,255,.35)}
+  .habit.skipped .check{opacity:.4;border-style:dashed}
   @keyframes draw{to{stroke-dashoffset:0}}
   @keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
 
   .h-body{flex:1;min-width:0}
   .h-name{font-size:15.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .habit.done .h-name{opacity:.75}
+  .habit.skipped .h-name{opacity:.7}
   .h-sub{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}
   .streak-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--amber);
-    background:var(--amber-soft);border:1px solid var(--amber-line);padding:2px 9px;border-radius:999px}
+    background:var(--amber-soft);border:1px solid var(--amber-line);padding:2px 9px;border-radius:999px;
+    cursor:pointer;transition:transform .15s}
+  .streak-chip:active{transform:scale(.93)}
   .streak-chip.bump{animation:bump .45s ease}
   @keyframes bump{40%{transform:scale(1.22)}}
   .today-tag{display:none;font-size:11.5px;font-weight:700;color:var(--accent)}
   .habit.done .today-tag{display:inline}
-  .del{flex:none;width:34px;height:34px;border:none;border-radius:11px;cursor:pointer;
+  .habit.quantitative .today-tag{display:none!important}
+  .progress-tag{display:none;font-size:11.5px;font-weight:700;color:var(--sky)}
+  .habit.quantitative .progress-tag{display:inline}
+  .skip-tag{display:none;font-size:11.5px;font-weight:700;color:var(--amber)}
+  .habit.skipped .skip-tag{display:inline}
+  .pause-tag{display:none;font-size:10.5px;font-weight:700;color:var(--sky);padding:2px 7px;border-radius:999px;
+    border:1px solid rgba(138,210,255,.35);background:rgba(138,210,255,.1)}
+  .habit.paused .pause-tag{display:inline-flex;align-items:center;gap:3px}
+  .cat-chip{display:inline-flex;align-items:center;font-size:10px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--dim);padding:2px 7px;border-radius:999px;border:1px solid var(--line);background:var(--row-bg)}
+  .neg-tag{font-size:10.5px;font-weight:700;color:var(--sky);padding:2px 7px;border-radius:999px;
+    border:1px solid rgba(138,210,255,.35);background:rgba(138,210,255,.1)}
+  .unscheduled-tag{font-size:10.5px;font-weight:600;color:var(--faint);padding:2px 7px;border-radius:999px;
+    border:1px dashed var(--line)}
+  .note-dot{font-size:12px;line-height:1}
+
+  .edit,.del{flex:none;width:32px;height:32px;border:none;border-radius:10px;cursor:pointer;
     background:transparent;color:var(--dim);opacity:.55;display:grid;place-items:center;transition:.2s}
+  .edit:hover{opacity:1;color:var(--accent);background:var(--mint-soft)}
   .del:hover{opacity:1;color:var(--red);background:var(--red-soft)}
 
-  /* пустое состояние */
   .empty{text-align:center;padding:36px 12px 8px}
   .empty .leaf{font-size:46px;display:inline-block;animation:sway 3.2s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-5px)}}
@@ -219,7 +284,6 @@
     box-shadow:0 10px 26px var(--mint-glow);transition:transform .15s}
   .cta:active{transform:scale(.95)}
 
-  /* уровень и достижения */
   .level-row{display:flex;align-items:center;gap:14px}
   .level-ico{font-size:28px;width:54px;height:54px;flex:none;display:grid;place-items:center;
     background:var(--row-bg);border:1px solid var(--line);border-radius:14px}
@@ -237,8 +301,6 @@
   .badge.locked{opacity:.38;filter:grayscale(1)}
   .badge.pop{animation:pop .45s ease}
 
-  /* напоминание */
-  .rem-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .rem-title{font-size:14px;font-weight:700}
   .rem-sub{font-size:12px;color:var(--dim);margin-top:3px}
   .switch{width:48px;height:28px;flex:none;border-radius:999px;background:var(--track);
@@ -253,15 +315,16 @@
   .rem-status{font-size:12px;color:var(--dim)}
   .rem-note{margin-top:11px;font-size:11px;color:var(--faint);line-height:1.45}
 
-  /* экспорт/импорт */
-  .tools{display:flex;gap:10px;margin-top:22px}
-  .tool{flex:1;padding:12px;border-radius:14px;background:var(--row-bg);border:1px solid var(--line);
-    color:var(--text);font:600 13px var(--body);cursor:pointer;transition:.2s}
-  .tool:active{transform:scale(.97)}
-
   .foot{margin-top:28px;text-align:center;font-size:11px;color:var(--faint)}
+  .share-btn{margin-top:10px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--row-bg);color:var(--dim);font:600 12px var(--body);cursor:pointer;transition:.2s}
+  .share-btn:hover{color:var(--accent);border-color:var(--mint-line)}
+  .share-btn:active{transform:scale(.96)}
+  .tg-link{display:inline-block;margin-top:8px;font-size:11px;color:var(--dim);text-decoration:none;
+    transition:color .2s;line-height:1.45}
+  .tg-link:hover{color:var(--accent)}
+  .tg-link b{color:var(--accent);font-weight:700}
 
-  /* панель выбора */
   .overlay{position:fixed;inset:0;background:var(--overlay-bg);backdrop-filter:blur(2px);
     opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
   .overlay.show{opacity:1;pointer-events:auto}
@@ -274,7 +337,7 @@
   .sheet.show{transform:translateY(0)}
   .sheet-grab{width:44px;height:4px;border-radius:4px;background:var(--track);margin:10px auto 0}
   .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;padding:14px 18px 6px}
-  .sheet-title{font-family:var(--disp);font-weight:700;font-size:17px}
+  .sheet-title{font-family:var(--disp);font-weight:700;font-size:17px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sheet-sub{font-size:12px;color:var(--dim);margin-top:4px}
   .sheet-close{width:34px;height:34px;border:none;border-radius:11px;cursor:pointer;
     background:var(--btn-hover);color:var(--dim);font-size:15px;transition:.2s}
@@ -288,6 +351,15 @@
   .create-btn{flex:none;border:none;border-radius:13px;padding:0 16px;cursor:pointer;
     font:700 13.5px var(--body);color:#06281a;background:linear-gradient(145deg,#8df5bd,#3ecf8e);transition:transform .15s}
   .create-btn:active{transform:scale(.94)}
+
+  .packs-section{padding:8px 14px 8px;border-bottom:1px solid var(--line)}
+  .packs-section .group-label{margin:0 6px 6px}
+  .packs-box{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:thin}
+  .pack-btn{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--mint-line);
+    background:var(--mint-soft);color:var(--accent);font:600 11.5px var(--body);
+    cursor:pointer;white-space:nowrap;transition:.2s}
+  .pack-btn:hover{background:var(--mint-soft);border-style:solid}
+  .pack-btn:active{transform:scale(.95)}
 
   .sheet-list{flex:1;overflow-y:auto;padding:10px 14px 14px;-webkit-overflow-scrolling:touch}
   .group-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;
@@ -318,10 +390,112 @@
   .confirm:active{transform:scale(.98)}
   .confirm:disabled{opacity:.35;box-shadow:none;cursor:default}
 
+  .history-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .history-stat{padding:6px 18px 12px;font-size:13px;color:var(--text);font-weight:600;line-height:1.7}
+  .history-stat b{font-weight:700}
+  .history-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:0 18px 16px}
+  .history-cell{aspect-ratio:1;border-radius:6px;background:var(--track);position:relative;
+    display:grid;place-items:center;font-size:10px;color:var(--faint);font-weight:700;cursor:pointer;transition:box-shadow .2s}
+  .history-cell.done{background:linear-gradient(145deg,#8df5bd,#3ecf8e);color:var(--check-ink)}
+  .history-cell.skip{background:var(--amber-soft);border:1px dashed var(--amber-line);color:var(--amber)}
+  .history-cell.freeze{background:rgba(138,210,255,.28);border:1px dashed var(--sky);color:var(--sky)}
+  .history-cell.today{box-shadow:0 0 0 2px var(--amber)}
+  .history-cell.selected{box-shadow:0 0 0 2px var(--mint)}
+  .history-cell.has-note::after{content:'';position:absolute;bottom:2px;right:2px;width:5px;height:5px;border-radius:50%;background:var(--amber)}
+  .history-cell.has-mood{font-size:16px}
+  .history-legend{display:flex;gap:14px;padding:0 18px 16px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+  .history-legend span{display:inline-flex;align-items:center;gap:5px}
+  .history-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .history-legend .l-done{background:linear-gradient(145deg,#8df5bd,#3ecf8e)}
+  .history-legend .l-skip{background:var(--amber-soft);border:1px dashed var(--amber-line)}
+  .history-legend .l-freeze{background:rgba(138,210,255,.28);border:1px dashed var(--sky)}
+  .history-legend .l-empty{background:var(--track)}
+
+  .history-note-section{padding:12px 18px 16px;border-top:1px solid var(--line)}
+  .history-note-label{font-size:12px;font-weight:700;color:var(--dim);margin-bottom:8px}
+  .mood-picker{display:flex;gap:8px;margin-bottom:10px}
+  .mood-btn{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);
+    background:var(--row-bg);font-size:22px;cursor:pointer;transition:.2s;
+    display:grid;place-items:center}
+  .mood-btn.active{background:var(--mint-soft);border-color:var(--mint-line);
+    box-shadow:0 0 0 2px var(--accent-glow)}
+  .mood-btn:active{transform:scale(.94)}
+  .history-note-input{width:100%;min-height:60px;font:500 14px var(--body);color:var(--text);
+    background:var(--field-bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+    outline:none;resize:vertical}
+  .history-note-input:focus{border-color:var(--mint)}
+  .history-note-save{margin-top:8px;width:100%;padding:11px;border:none;border-radius:12px;cursor:pointer;
+    font:700 14px var(--body);color:#06281a;background:linear-gradient(145deg,#8df5bd,#3ecf8e);transition:transform .15s}
+  .history-note-save:active{transform:scale(.98)}
+
+  .mini-sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;
+    background:var(--sheet-bg);border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:none;
+    z-index:110;box-shadow:0 -24px 70px var(--shadow);max-height:90vh;
+    transform:translateY(105%);transition:transform .38s cubic-bezier(.3,.8,.3,1);
+    padding-bottom:env(safe-area-inset-bottom)}
+  .mini-sheet.show{transform:translateY(0)}
+  .mini-sheet-body{padding:18px;overflow-y:auto;max-height:calc(90vh - 14px);-webkit-overflow-scrolling:touch}
+  .mini-sheet-title{font-family:var(--disp);font-weight:700;font-size:16px;margin-bottom:12px}
+  .mini-sheet-input{width:100%;font:500 15px var(--body);color:var(--text);
+    background:var(--field-bg);border:1px solid var(--line);border-radius:13px;padding:13px 14px;outline:none;transition:.25s}
+  .mini-sheet-input:focus{border-color:var(--mint);box-shadow:0 0 0 4px var(--accent-glow)}
+
+  .edit-row{margin-top:12px}
+  .edit-row>label{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
+  .edit-row select{width:100%;font:500 15px var(--body);color:var(--text);
+    background:var(--field-bg);border:1px solid var(--line);border-radius:13px;padding:12px 14px;outline:none}
+  .edit-row select:focus{border-color:var(--mint)}
+  .days-picker{display:flex;gap:6px;flex-wrap:wrap}
+  .days-picker button{width:42px;height:42px;border-radius:11px;border:1px solid var(--line);
+    background:var(--row-bg);color:var(--dim);font:700 12px var(--body);cursor:pointer;transition:.2s}
+  .days-picker button.active{background:linear-gradient(145deg,#8df5bd,#3ecf8e);color:#06281a;border-color:transparent}
+
+  .pause-status{font-size:12.5px;color:var(--sky);margin-bottom:8px;
+    padding:8px 10px;border-radius:10px;background:rgba(138,210,255,.1);
+    border:1px solid rgba(138,210,255,.3);line-height:1.4}
+
+  .switch-row{display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer;user-select:none}
+  .switch-row input{display:none}
+  .switch-row .sw{width:44px;height:26px;border-radius:999px;background:var(--track);
+    border:1px solid var(--line);position:relative;transition:.25s;flex:none}
+  .switch-row .sw::after{content:'';position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;
+    top:2px;left:2px;transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .switch-row input:checked + .sw{background:linear-gradient(145deg,#8df5bd,#3ecf8e);border-color:transparent}
+  .switch-row input:checked + .sw::after{left:20px}
+  .switch-row span{font-size:14px;font-weight:600;color:var(--text)}
+
+  .mini-sheet-actions{display:flex;gap:10px;margin-top:18px}
+  .mini-sheet-actions button{flex:1;padding:13px;border:none;border-radius:14px;cursor:pointer;
+    font:700 14.5px var(--body);transition:.15s}
+  .mini-sheet-actions .btn-cancel{background:var(--row-bg);color:var(--dim);border:1px solid var(--line)}
+  .mini-sheet-actions .btn-save{background:linear-gradient(145deg,#8df5bd,#3ecf8e);color:#06281a;
+    box-shadow:0 8px 20px var(--mint-glow)}
+  .mini-sheet-actions button:active{transform:scale(.96)}
+
+  .celebration{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+    background:radial-gradient(circle at center, rgba(10,28,21,.92), rgba(4,12,9,.96));
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  .celebration.show{opacity:1;pointer-events:auto}
+  .celebration-box{text-align:center;padding:30px 24px;max-width:340px;
+    transform:scale(.8);transition:transform .4s cubic-bezier(.2,.9,.3,1.4)}
+  .celebration.show .celebration-box{transform:scale(1)}
+  .celebration-emoji{font-size:72px;line-height:1;display:block;animation:celebBounce .8s ease infinite alternate}
+  @keyframes celebBounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-10px) rotate(6deg)}}
+  .celebration-title{font-family:var(--disp);font-weight:800;font-size:26px;margin-top:14px;
+    background:linear-gradient(135deg,#8df5bd,#ffd479,#8ad2ff);-webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.4px}
+  .celebration-sub{font-size:14px;color:var(--dim);margin-top:10px;line-height:1.5}
+  .celebration-cta{margin-top:22px;padding:13px 28px;border:none;border-radius:16px;cursor:pointer;
+    font:700 14.5px var(--body);color:#06281a;background:linear-gradient(145deg,#8df5bd,#3ecf8e);
+    box-shadow:0 10px 26px var(--mint-glow)}
+  .celebration-cta:active{transform:scale(.95)}
+
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
     background:var(--toast-bg);border:1px solid var(--line);color:var(--toast-text);font-size:13.5px;font-weight:600;
     padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);
-    opacity:0;pointer-events:none;transition:.3s;z-index:120;white-space:nowrap;max-width:92vw}
+    opacity:0;pointer-events:none;transition:.3s;z-index:120;white-space:normal;max-width:92vw;
+    text-align:center;line-height:1.35}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .cf{position:fixed;z-index:150;pointer-events:none}
 
@@ -373,15 +547,39 @@
     </div>
   </section>
 
-  <section class="week panel">
-    <div class="week-head">
-      <div class="week-title">📊 Неделя</div>
-      <div class="week-sum" id="weekSum"></div>
+  <section class="panel week" id="weekPanel" style="margin-top:12px">
+    <div class="heat-head" id="weekToggle" role="button" tabindex="0" aria-expanded="true">
+      <div class="heat-title-group">
+        <span class="heat-chevron">▾</span>
+        <div class="week-title">📊 Неделя</div>
+        <span class="toggle-hint"></span>
+      </div>
+      <div class="heat-summary">
+        <span class="week-sum" id="weekSum"></span>
+      </div>
     </div>
-    <div class="bars" id="bars"></div>
+    <div class="collapsible-wrap">
+      <div class="bars" id="bars"></div>
+    </div>
   </section>
 
-  <form class="field" id="addForm" autocomplete="off">
+  <section class="panel" id="heatPanel" style="margin-top:12px">
+    <div class="heat-head" id="heatToggle" role="button" tabindex="0" aria-expanded="true">
+      <div class="heat-title-group">
+        <span class="heat-chevron">▾</span>
+        <div class="week-title">📈 Активность за 30 дней</div>
+        <span class="toggle-hint"></span>
+      </div>
+      <div class="heat-summary">
+        <span class="week-sum" id="heatSum"></span>
+      </div>
+    </div>
+    <div class="collapsible-wrap">
+      <div class="heatmap" id="heatmap"></div>
+    </div>
+  </section>
+
+  <form class="field" id="addForm" autocomplete="off" style="margin-top:14px">
     <input id="addInput" maxlength="60" placeholder="Новая привычка и сразу в список" enterkeyhint="done">
     <button class="add-btn" type="button" id="addBtn" aria-label="Добавить привычку">+</button>
   </form>
@@ -395,6 +593,8 @@
   </button>
 
   <div class="sec-label">Мои привычки <span class="count-pill" id="listCount">0</span></div>
+
+  <div class="filters" id="filters" style="display:none"></div>
 
   <div class="empty" id="empty">
     <span class="leaf">🌱</span>
@@ -417,38 +617,123 @@
     <div class="badges" id="badges"></div>
   </section>
 
-  <section class="panel" style="margin-top:12px">
-    <div class="rem-row">
-      <div>
+  <section class="panel" id="reminderPanel" style="margin-top:12px">
+    <div class="heat-head" id="reminderToggle" role="button" tabindex="0" aria-expanded="true">
+      <div class="heat-title-group">
+        <span class="heat-chevron">▾</span>
         <div class="rem-title">⏰ Напоминание</div>
-        <div class="rem-sub">мягко напомню, если день ещё не закрыт</div>
+        <span class="toggle-hint"></span>
       </div>
-      <div class="switch" id="remSwitch" role="switch" aria-checked="false" tabindex="0"></div>
+      <div class="heat-summary">
+        <div class="switch" id="remSwitch" role="switch" aria-checked="false" tabindex="0"></div>
+      </div>
     </div>
-    <div class="rem-body" id="remBody" hidden>
-      <input type="time" id="remTime" value="20:00">
-      <span class="rem-status" id="remStatus"></span>
+    <div class="collapsible-wrap">
+      <div class="rem-sub" style="margin-top:2px">мягко напомню, если день ещё не закрыт</div>
+      <div class="rem-body" id="remBody" hidden>
+        <input type="time" id="remTime" value="20:00">
+        <span class="rem-status" id="remStatus"></span>
+      </div>
+      <div class="rem-note">Напоминание срабатывает, пока приложение открыто. Точные пуш-уведомления может отправлять бот со своего сервера.</div>
     </div>
-    <div class="rem-note">Напоминание срабатывает, пока приложение открыто. Точные пуш-уведомления может отправлять бот со своего сервера.</div>
   </section>
 
-  <div class="tools">
-    <button class="tool" type="button" id="exportBtn">📤 Экспорт данных</button>
-    <button class="tool" type="button" id="importBtn">📥 Импорт</button>
-  </div>
-  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <section class="panel" id="helpPanel" style="margin-top:12px">
+    <div class="heat-head" id="helpToggle" role="button" tabindex="0" aria-expanded="false">
+      <div class="heat-title-group">
+        <span class="heat-chevron">▾</span>
+        <div class="week-title">❓ Инструкция пользования</div>
+        <span class="toggle-hint"></span>
+      </div>
+    </div>
+    <div class="collapsible-wrap">
+      <div class="help-body" id="helpBody">
+        <div class="help-section">
+          <div class="help-title">➕ Добавить привычку</div>
+          <div class="help-text">Введите название в поле и нажмите «+». Или нажмите «📋 Выбрать привычки» — там 10 готовых идей, готовые наборы и можно создать свои.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">🎁 Готовые наборы</div>
+          <div class="help-text">В панели выбора сверху — кнопки-наборы («🌅 Утро», «🏃 Спорт», «📚 Учёба», «🧘 Осознанность»). Один клик — и все привычки из набора добавлены.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">✅ Отметить выполнение</div>
+          <div class="help-text">Нажмите на кружок слева от привычки. Ещё раз — отменить.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">⏭ Пропустить день</div>
+          <div class="help-text">Долгое нажатие (0.5 сек) на кружке — отметить день как пропущенный. Серия при этом сохраняется.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">⏸ Пауза (отпуск / болезнь)</div>
+          <div class="help-text">В настройках привычки (карандаш) выберите «Пауза на N дней». Привычка получит значок ⏸ и перестанет считаться пропущенной, пока идёт пауза. Серия сохраняется. Снять паузу можно там же — «Снять с паузы».</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">🔢 Числовые привычки</div>
+          <div class="help-text">В настройках привычки задайте «Целевое значение за день» больше 1 (например, 8 стаканов воды). Каждое нажатие на кружок добавляет +1. Когда счётчик достигнет цели — привычка считается выполненной. Нажмите ещё раз — сброс к нулю.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">📅 Расписание</div>
+          <div class="help-text">В настройках привычки выберите: «Каждый день», «Будни», «По дням недели» (конкретные дни) или «N раз в неделю».</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">🎯 Цели по неделям</div>
+          <div class="help-text">Если выбрано «N раз в неделю», привычку можно отметить в любой день. Карточка покажет «X/Y» на этой неделе. Серия считает недели, а не дни.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">✏️ Настройки привычки</div>
+          <div class="help-text">Карандаш справа от карточки: расписание, категория, целевое значение, единица измерения, пауза, тип «негативная».</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">🏷 Категории и фильтры</div>
+          <div class="help-text">Задайте категорию привычке (здоровье, работа, спорт…). Под заголовком «Мои привычки» появятся чипы-фильтры по категориям.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">🔥 История, заметки и настроение</div>
+          <div class="help-text">Нажмите на чип «🔥 N дней» — история за 30 дней. Кликните по дню, чтобы добавить заметку и выбрать настроение (😞 😐 🙂 😊 🤩). Дни с заметками помечаются жёлтой точкой, с настроением — эмодзи вместо числа. Там же показана «Сила привычки» — процент выполнения за 30 дней.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">🧊 Заморозка серии</div>
+          <div class="help-text">Если пропустили запланированный день, приложение автоматически «заморозит» его (до 2 раз в месяц) — серия не прервётся. В истории такие дни отмечены синим пунктиром.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">🏆 Уровни и достижения</div>
+          <div class="help-text">Внизу — прогресс до следующего уровня и коллекция достижений. Нажмите на любое, чтобы узнать, как его получить.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">📤 Поделиться прогрессом</div>
+          <div class="help-text">Кнопка внизу копирует в буфер обмена короткий отчёт о прогрессе + ссылку на бота. В тексте — фраза про бесплатные функции, платные у других.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">⏰ Умное напоминание</div>
+          <div class="help-text">Если день ещё не закрыт — в указанное время напомню, сколько привычек осталось.</div>
+        </div>
+        <div class="help-section">
+          <div class="help-title">📊 Сворачиваемые блоки</div>
+          <div class="help-text">Заголовки «Неделя», «Активность», «Напоминание» и «Инструкция» кликабельны — блок свернётся или развернётся. Выбор запоминается.</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="foot">☁️ Данные хранятся в Telegram CloudStorage</div>
+  <div class="foot">
+    ☁️ Данные хранятся в Telegram CloudStorage<br>
+    <button class="share-btn" id="shareBtn">📤 Поделиться прогрессом</button><br>
+    <a class="tg-link" href="https://t.me/Habitly1Bot" target="_blank" rel="noopener">
+      <b>Трекер привычек → @Habitly1Bot</b><br>
+      Все функции, платные у других, — бесплатно
+    </a>
+  </div>
 </main>
 
-<!-- панель выбора -->
+<!-- панель выбора привычек -->
 <div class="overlay" id="overlay"></div>
 <section class="sheet" id="sheet" aria-label="Выбор привычек">
   <div class="sheet-grab"></div>
   <div class="sheet-head">
     <div>
       <div class="sheet-title">Выбор привычек</div>
-      <div class="sheet-sub">10 готовых идей — отметьте сколько угодно</div>
+      <div class="sheet-sub">Готовые наборы или отдельные привычки</div>
     </div>
     <button class="sheet-close" type="button" id="closeSheet" aria-label="Закрыть">✕</button>
   </div>
@@ -456,11 +741,134 @@
     <input id="createInput" maxlength="60" placeholder="Создать свою привычку…" enterkeyhint="done">
     <button class="create-btn" type="button" id="createBtn">Создать</button>
   </form>
+  <div class="packs-section">
+    <div class="group-label">🎁 Готовые наборы — один клик</div>
+    <div class="packs-box" id="packsBox"></div>
+  </div>
   <div class="sheet-list" id="sheetList"></div>
   <div class="sheet-foot">
     <button class="confirm" type="button" id="confirmBtn" disabled>Выберите привычки</button>
   </div>
 </section>
+
+<!-- панель истории привычки -->
+<div class="overlay" id="historyOverlay"></div>
+<section class="sheet" id="historySheet" aria-label="История привычки">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-title" id="historyTitle">История</div>
+      <div class="sheet-sub">Последние 30 дней</div>
+    </div>
+    <button class="sheet-close" type="button" id="closeHistory" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="history-scroll">
+    <div class="history-stat" id="historyStat"></div>
+    <div class="history-grid" id="historyGrid"></div>
+    <div class="history-legend">
+      <span><i class="l-done"></i> выполнено</span>
+      <span><i class="l-skip"></i> пропущено</span>
+      <span><i class="l-freeze"></i> заморожено</span>
+      <span><i class="l-empty"></i> не отмечено</span>
+    </div>
+    <div class="history-note-section">
+      <div class="history-note-label" id="historyNoteLabel">📝 Заметка</div>
+      <div class="mood-picker" id="moodPicker"></div>
+      <textarea class="history-note-input" id="historyNoteInput" rows="2" placeholder="Как прошло?"></textarea>
+      <button class="history-note-save" type="button" id="historyNoteSave">Сохранить заметку</button>
+    </div>
+  </div>
+</section>
+
+<!-- мини-sheet редактирования -->
+<div class="overlay" id="editOverlay"></div>
+<section class="mini-sheet" id="editSheet">
+  <div class="sheet-grab"></div>
+  <div class="mini-sheet-body">
+    <div class="mini-sheet-title">Настройки привычки</div>
+    <input class="mini-sheet-input" id="editInput" maxlength="60" placeholder="Название">
+
+    <div class="edit-row">
+      <label>Категория</label>
+      <input class="mini-sheet-input" id="editCategory" maxlength="20" placeholder="здоровье, работа, спорт…">
+    </div>
+
+    <div class="edit-row">
+      <label>Расписание</label>
+      <select id="editSchedule">
+        <option value="daily">Каждый день</option>
+        <option value="weekdays">Будни (Пн–Пт)</option>
+        <option value="specific">По дням недели</option>
+        <option value="weekly">N раз в неделю</option>
+      </select>
+    </div>
+
+    <div class="edit-row" id="editDaysRow" hidden>
+      <label>Дни недели</label>
+      <div class="days-picker" id="editDaysPicker">
+        <button type="button" data-day="1">Пн</button>
+        <button type="button" data-day="2">Вт</button>
+        <button type="button" data-day="3">Ср</button>
+        <button type="button" data-day="4">Чт</button>
+        <button type="button" data-day="5">Пт</button>
+        <button type="button" data-day="6">Сб</button>
+        <button type="button" data-day="0">Вс</button>
+      </div>
+    </div>
+
+    <div class="edit-row" id="editPerWeekRow" hidden>
+      <label>Сколько раз в неделю</label>
+      <input class="mini-sheet-input" id="editPerWeek" type="number" min="1" max="7" value="3">
+    </div>
+
+    <div class="edit-row">
+      <label>Целевое значение за день</label>
+      <input class="mini-sheet-input" id="editTargetCount" type="number" min="1" max="999" value="1">
+    </div>
+
+    <div class="edit-row">
+      <label>Единица измерения (необязательно)</label>
+      <input class="mini-sheet-input" id="editUnit" maxlength="10" placeholder="стаканов, мин, км…">
+    </div>
+
+    <div class="edit-row">
+      <label>⏸ Пауза (отпуск, болезнь)</label>
+      <div class="pause-status" id="pauseStatus" hidden></div>
+      <select id="editPauseSelect">
+        <option value="0">— не менять —</option>
+        <option value="3">⏸ Пауза на 3 дня (с сегодня)</option>
+        <option value="7">⏸ Пауза на 7 дней (с сегодня)</option>
+        <option value="14">⏸ Пауза на 14 дней (с сегодня)</option>
+        <option value="30">⏸ Пауза на 30 дней (с сегодня)</option>
+        <option value="-1">▶ Снять с паузы</option>
+      </select>
+    </div>
+
+    <div class="edit-row">
+      <label>Тип привычки</label>
+      <label class="switch-row">
+        <input type="checkbox" id="editNegative">
+        <span class="sw"></span>
+        <span>🚫 Негативная (не делать)</span>
+      </label>
+    </div>
+
+    <div class="mini-sheet-actions">
+      <button class="btn-cancel" type="button" id="editCancel">Отмена</button>
+      <button class="btn-save" type="button" id="editSave">Сохранить</button>
+    </div>
+  </div>
+</section>
+
+<!-- празднование 100% -->
+<div class="celebration" id="celebration">
+  <div class="celebration-box">
+    <span class="celebration-emoji">🎉</span>
+    <div class="celebration-title">Идеальный день!</div>
+    <div class="celebration-sub">Все привычки выполнены.<br>Так держать!</div>
+    <button class="celebration-cta" type="button" id="celebrationClose">Спасибо!</button>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -469,8 +877,14 @@
   'use strict';
   var tg = window.Telegram && window.Telegram.WebApp;
   var KEY='habit_tracker_v1', KEY_CUSTOM='habit_catalog_custom_v1',
-      KEY_ACH='habit_achievements_v1', KEY_REM='habit_reminder_v1';
+      KEY_ACH='habit_achievements_v1', KEY_REM='habit_reminder_v1',
+      KEY_WEEK='habit_week_collapsed_v1', KEY_HEAT='habit_heatmap_collapsed_v2',
+      KEY_HELP='habit_help_collapsed_v1', KEY_REM_COLL='habit_reminder_collapsed_v1',
+      KEY_HINTS='habit_hints_v1';
   var CIRC=194.8;
+  var FREEZES_PER_MONTH=2;
+  var BOT_LINK='https://t.me/Habitly1Bot';
+  var BOT_TEXT='Трекер привычек — все функции, платные у других, бесплатно.';
 
   var PRESET_GROUPS=[
     {label:'💪 Тело и здоровье', items:[
@@ -480,6 +894,19 @@
       '📚 Читать 20 минут','🧘 Медитация 10 минут','🗣 Иностранный язык 15 минут',
       '📝 Записать 3 благодарности','📵 Без телефона за час до сна']}
   ];
+
+  var PRESET_PACKS=[
+    {label:'🌅 Утро', items:[
+      '💧 Стакан воды утром','🪥 Зарядка 10 минут','🧘 Медитация 5 минут','📝 План на день']},
+    {label:'🏃 Спорт', items:[
+      '🏃 Пробежка 20 минут','🚶 Пройти 10 000 шагов','🥗 Овощи каждый день','😴 Сон 7–8 часов']},
+    {label:'📚 Учёба', items:[
+      '📚 Чтение 20 минут','🗣 Иностранный язык 15 минут','📝 Благодарности','📵 Без соцсетей час']},
+    {label:'🧘 Осознанность', items:[
+      '🧘 Медитация 10 минут','📓 Дневник','🌿 Прогулка на воздухе','📵 Без телефона за час до сна']}
+  ];
+
+  var MOODS=['😞','😐','🙂','😊','🤩'];
 
   var QUOTES={
     empty:[
@@ -522,8 +949,12 @@
   ];
 
   var habits=[], customCatalog=[], selected=new Set(), unlocked=new Set();
+  var shownHints=new Set();
   var reminder={enabled:false, time:'20:00'};
   var allDone=false, lastCat='', lastQuoteIdx=-1, dupGuard={name:'',t:0};
+  var editingId=null, celebrationShownDate='', skipLongPressFired=false;
+  var historyHabit=null, historyNoteDate=null;
+  var categoryFilter='';
 
   var $=function(s){return document.querySelector(s);};
   var listEl=$('#list'), emptyEl=$('#empty'), toastEl=$('#toast'),
@@ -572,11 +1003,220 @@
   }
   function sameName(a,b){return a.trim().toLowerCase()===b.trim().toLowerCase();}
   function inTracked(name){return habits.some(function(h){return sameName(h.name,name);});}
+  function findHabit(id){
+    for(var i=0;i<habits.length;i++)if(habits[i].id===id)return habits[i];
+    return null;
+  }
+
+  /* ---------- подсказки ---------- */
+  function loadHints(){
+    try{
+      var v=JSON.parse(localStorage.getItem(KEY_HINTS)||'[]');
+      shownHints=new Set(Array.isArray(v)?v:[]);
+    }catch(e){shownHints=new Set();}
+  }
+  function saveHints(){
+    try{localStorage.setItem(KEY_HINTS,JSON.stringify(Array.from(shownHints)));}catch(e){}
+  }
+  function hintOnce(id,msg,delay){
+    if(shownHints.has(id))return;
+    shownHints.add(id); saveHints();
+    setTimeout(function(){toast(msg);}, delay||800);
+  }
+
+  /* ---------- сворачиваемые панели ---------- */
+  function makeCollapsible(panelId, toggleId, storageKey, defaultCollapsed){
+    function getState(){
+      try{
+        var v=localStorage.getItem(storageKey);
+        if(v===null)return !!defaultCollapsed;
+        return v==='1';
+      }catch(e){return !!defaultCollapsed;}
+    }
+    function apply(c){
+      try{localStorage.setItem(storageKey,c?'1':'0');}catch(e){}
+      var p=document.getElementById(panelId);
+      var t=document.getElementById(toggleId);
+      if(p)p.classList.toggle('collapsed',!!c);
+      if(t)t.setAttribute('aria-expanded',c?'false':'true');
+    }
+    apply(getState());
+    var t=document.getElementById(toggleId);
+    if(t){
+      var flip=function(){
+        var p=document.getElementById(panelId);
+        var wasCollapsed=p.classList.contains('collapsed');
+        apply(!wasCollapsed);
+        haptic('light');
+      };
+      t.addEventListener('click',flip);
+      t.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}
+      });
+    }
+  }
+
+  /* ---------- пауза ---------- */
+  function isPausedOn(habit, dateStr){
+    if(!habit.pauseStart || !habit.pauseUntil) return false;
+    return dateStr >= habit.pauseStart && dateStr <= habit.pauseUntil;
+  }
+  function isPausedNow(habit){
+    return isPausedOn(habit, today());
+  }
+  function pauseHabit(habit, days){
+    var now=new Date();
+    var until=new Date(now.getTime()+(days-1)*864e5);
+    habit.pauseStart=today();
+    habit.pauseUntil=dstr(until);
+    habit.streak=recomputeStreak(habit);
+    if(habit.streak>(habit.best||0))habit.best=habit.streak;
+  }
+  function unpauseHabit(habit){
+    habit.pauseStart=null;
+    habit.pauseUntil=null;
+    habit.streak=recomputeStreak(habit);
+  }
+
+  /* ---------- расписание / заморозки / streak ---------- */
+  function isScheduledOn(habit, dateStr){
+    /* Если пользователь всё-таки отметил — считаем выполненным */
+    if(habit.history && habit.history.indexOf(dateStr)>=0) return true;
+    /* Если на паузе — не считаем запланированной */
+    if(isPausedOn(habit, dateStr)) return false;
+    var s=habit.schedule;
+    if(!s||s.type==='daily')return true;
+    if(s.type==='weekly')return true;
+    var d=new Date(dateStr+'T00:00:00');
+    var dow=d.getDay();
+    if(s.type==='weekdays')return dow>=1&&dow<=5;
+    if(s.type==='specific')return (s.days||[]).indexOf(dow)>=0;
+    return true;
+  }
+  function weekProgress(habit){
+    var now=new Date();
+    var dow=now.getDay();
+    var daysBack=(dow===0?6:dow-1);
+    var monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-daysBack);
+    var done=0;
+    for(var i=0;i<7;i++){
+      var d=new Date(monday.getTime()+i*864e5);
+      if(d.getTime()>now.getTime()+864e5)break;
+      var ds=dstr(d);
+      if(habit.history&&habit.history.indexOf(ds)>=0)done++;
+    }
+    return done;
+  }
+  function recomputeWeeklyStreak(habit){
+    var perWeek=habit.schedule.perWeek||1;
+    var now=new Date();
+    var dow=now.getDay();
+    var daysBack=(dow===0?6:dow-1);
+    var curMonday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-daysBack);
+    var curDone=0;
+    for(var i=0;i<7;i++){
+      var d=new Date(curMonday.getTime()+i*864e5);
+      if(d.getTime()>now.getTime()+864e5)break;
+      var ds=dstr(d);
+      if(habit.history&&habit.history.indexOf(ds)>=0)curDone++;
+    }
+    var streak=0;
+    var checkMonday=new Date(curMonday.getTime()-7*864e5);
+    if(curDone>=perWeek){
+      streak=1;
+    }
+    var safety=0;
+    while(safety++<200){
+      var doneCount=0;
+      for(var i=0;i<7;i++){
+        var d=new Date(checkMonday.getTime()+i*864e5);
+        var ds=dstr(d);
+        if(habit.history&&habit.history.indexOf(ds)>=0)doneCount++;
+      }
+      if(doneCount>=perWeek){
+        streak++;
+      }else{
+        break;
+      }
+      checkMonday=new Date(checkMonday.getTime()-7*864e5);
+    }
+    return streak;
+  }
+  function applyFreezes(habit){
+    if(!habit.freezes)habit.freezes=[];
+    var T=today();
+    if(habit.last===T)return;
+    if(habit.schedule&&habit.schedule.type==='weekly')return;
+    var monthKey=T.slice(0,7);
+    var monthStart=new Date(monthKey+'-01T00:00:00');
+    var usedThisMonth=habit.freezes.filter(function(d){return d.slice(0,7)===monthKey;}).length;
+    var available=Math.max(0,FREEZES_PER_MONTH-usedThisMonth);
+    if(available===0)return;
+    var cur=new Date(T+'T00:00:00');
+    cur=new Date(cur.getTime()-864e5);
+    var safety=60;
+    while(safety-->0&&available>0){
+      if(cur<monthStart)break;
+      var ds=dstr(cur);
+      if(isScheduledOn(habit,ds)){
+        var covered=(habit.history&&habit.history.indexOf(ds)>=0)
+                 ||(habit.skips&&habit.skips.indexOf(ds)>=0)
+                 ||(habit.freezes.indexOf(ds)>=0);
+        if(!covered){
+          habit.freezes.push(ds);
+          available--;
+        }
+      }
+      cur=new Date(cur.getTime()-864e5);
+    }
+  }
+  function recomputeStreak(habit){
+    if(habit.schedule&&habit.schedule.type==='weekly'){
+      return recomputeWeeklyStreak(habit);
+    }
+    var T=today();
+    var streak=0;
+    var cur=new Date(T+'T00:00:00');
+    var safety=0;
+    while(safety++<365){
+      var ds=dstr(cur);
+      if(isScheduledOn(habit,ds)){
+        var covered=(habit.history&&habit.history.indexOf(ds)>=0)
+                 ||(habit.skips&&habit.skips.indexOf(ds)>=0)
+                 ||(habit.freezes&&habit.freezes.indexOf(ds)>=0);
+        if(covered){
+          streak++;
+        }else if(ds!==T){
+          break;
+        }
+      }
+      cur=new Date(cur.getTime()-864e5);
+    }
+    return streak;
+  }
+
   function normalize(h){
     if(!Array.isArray(h.history))h.history=[];
+    if(!Array.isArray(h.skips))h.skips=[];
+    if(!Array.isArray(h.freezes))h.freezes=[];
+    if(!h.notes||typeof h.notes!=='object')h.notes={};
+    if(!h.moods||typeof h.moods!=='object')h.moods={};
     if(typeof h.best!=='number')h.best=h.streak||0;
     if(typeof h.total!=='number')h.total=0;
+    if(!h.schedule||typeof h.schedule!=='object')h.schedule={type:'daily',days:[]};
+    if(!h.schedule.type)h.schedule.type='daily';
+    if(h.schedule.type==='weekly'&&typeof h.schedule.perWeek!=='number')h.schedule.perWeek=3;
+    if(typeof h.negative!=='boolean')h.negative=false;
+    if(typeof h.category!=='string')h.category='';
+    if(typeof h.targetCount!=='number'||h.targetCount<1)h.targetCount=1;
+    if(typeof h.unit!=='string')h.unit='';
+    if(!h.dailyCounts||typeof h.dailyCounts!=='object')h.dailyCounts={};
+    if(typeof h.pauseStart!=='string')h.pauseStart=null;
+    if(typeof h.pauseUntil!=='string')h.pauseUntil=null;
     if(h.last===today()&&h.history.indexOf(today())<0)h.history.push(today());
+    applyFreezes(h);
+    h.streak=recomputeStreak(h);
+    if(h.streak>(h.best||0))h.best=h.streak;
   }
   function markHistory(h){
     if(!h.history)h.history=[];
@@ -587,6 +1227,12 @@
     if(!h.history)return;
     var i=h.history.indexOf(today()); if(i>=0)h.history.splice(i,1);
   }
+  function lastDoneDate(h){
+    if(!h.history||!h.history.length)return null;
+    var sorted=h.history.slice().sort();
+    return sorted[sorted.length-1];
+  }
+  function isSkippedToday(h){return h.skips&&h.skips.indexOf(today())>=0;}
 
   /* ---------- хранилище ---------- */
   function csGet(key,fallback,cb){
@@ -642,9 +1288,12 @@
   /* ---------- мотивация ---------- */
   function quoteCategory(){
     if(!habits.length)return 'empty';
-    var done=habits.filter(function(h){return h.last===today();}).length;
+    var T=today();
+    var sched=habits.filter(function(h){return isScheduledOn(h,T);});
+    if(!sched.length)return 'empty';
+    var done=sched.filter(function(h){return h.last===T;}).length;
     if(done===0)return 'zero';
-    if(done===habits.length)return 'all';
+    if(done===sched.length)return 'all';
     return 'some';
   }
   function updateQuote(force){
@@ -660,13 +1309,24 @@
   }
   quoteEl.addEventListener('click',function(){haptic('light');updateQuote(true);});
 
-  /* ---------- неделя ---------- */
+  /* ---------- неделя (с понедельника) ---------- */
   function renderWeek(){
     var barsEl=$('#bars'); barsEl.innerHTML='';
-    var days=[],i,d;
-    for(i=6;i>=0;i--){
-      d=new Date(Date.now()-i*864e5);
-      days.push({ds:dstr(d),label:d.toLocaleDateString('ru-RU',{weekday:'short'}),count:0,isToday:i===0});
+    var now=new Date();
+    var T=dstr(now);
+    var dow=now.getDay();
+    var daysBack=(dow===0?6:dow-1);
+    var monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-daysBack,0,0,0,0);
+    var days=[];
+    for(var i=0;i<7;i++){
+      var d=new Date(monday.getTime()+i*864e5);
+      var ds=dstr(d);
+      days.push({
+        ds:ds,
+        label:d.toLocaleDateString('ru-RU',{weekday:'short'}),
+        count:0,
+        isToday:ds===T
+      });
     }
     habits.forEach(function(h){
       if(!h.history)return;
@@ -688,7 +1348,41 @@
         col.querySelector('.bar').style.height=hPx+'px';
       },60+idx*40);
     });
-    $('#weekSum').textContent=weekTotal+' '+plural(weekTotal,'отметка','отметки','отметок')+' за 7 дней';
+    $('#weekSum').textContent=weekTotal+' '+plural(weekTotal,'отметка','отметки','отметок')+' за неделю';
+  }
+
+  /* ---------- тепловая карта ---------- */
+  function renderHeatmap(){
+    var el=$('#heatmap'); if(!el)return;
+    el.innerHTML='';
+    var T=today();
+    var dayData=[];
+    for(var i=29;i>=0;i--){
+      var d=new Date(Date.now()-i*864e5);
+      var ds=dstr(d);
+      var done=0,total=0;
+      habits.forEach(function(h){
+        var createdStr=h.created?dstr(new Date(h.created)):null;
+        if(createdStr&&ds<createdStr)return;
+        if(!isScheduledOn(h,ds))return;
+        total++;
+        if(h.history&&h.history.indexOf(ds)>=0)done++;
+      });
+      dayData.push({ds:ds,done:done,total:total});
+    }
+    dayData.forEach(function(d){
+      var cell=document.createElement('div');
+      cell.className='heat-cell';
+      if(d.ds===T)cell.classList.add('today');
+      if(d.total>0&&d.done>0){
+        var pct=d.done/d.total;
+        cell.style.background='rgba(126,242,177,'+(0.22+pct*0.78)+')';
+      }
+      cell.title=d.ds+': '+d.done+'/'+d.total;
+      el.appendChild(cell);
+    });
+    var sum=dayData.reduce(function(s,d){return s+d.done;},0);
+    $('#heatSum').textContent=sum+' '+plural(sum,'отметка','отметки','отметок');
   }
 
   /* ---------- уровень и достижения ---------- */
@@ -765,44 +1459,209 @@
   function buildCard(h,animate){
     var li=document.createElement('div');
     li.className='habit'+(animate?' enter':''); li.dataset.id=h.id;
-    if(h.last===today())li.classList.add('done');
     li.innerHTML=
       '<button class="check" type="button" aria-label="Отметить выполнение">'+
         '<svg viewBox="0 0 24 24"><polyline points="4.5 12.5 10 18 19.5 7"/></svg></button>'+
       '<div class="h-body"><div class="h-name"></div>'+
-        '<div class="h-sub"><span class="streak-chip"></span><span class="today-tag">сегодня ✓</span></div></div>'+
+        '<div class="h-sub"><span class="streak-chip"></span>'+
+          '<span class="progress-tag"></span>'+
+          '<span class="today-tag">сегодня ✓</span>'+
+          '<span class="skip-tag">пропущено</span>'+
+          '<span class="pause-tag"></span></div></div>'+
+      '<button class="edit" type="button" aria-label="Настройки">'+
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
+        '<path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button>'+
       '<button class="del" type="button" aria-label="Удалить">'+
         '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'+
         '<path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 1 13h8l1-13"/></svg></button>';
     li.querySelector('.h-name').textContent=h.name;
     updateCard(h,li);
-    li.addEventListener('click',function(e){
-      if(e.target.closest('.del'))return;
-      toggle(h.id);
+
+    var checkBtn=li.querySelector('.check');
+    attachLongPress(checkBtn, function(){ skipLongPressFired=true; toggleSkip(h.id); });
+
+    li.querySelector('.edit').addEventListener('click',function(e){
+      e.stopPropagation(); openEdit(h.id);
     });
     li.querySelector('.del').addEventListener('click',function(e){
       e.stopPropagation(); askDelete(h.id);
     });
+    li.querySelector('.streak-chip').addEventListener('click',function(e){
+      e.stopPropagation(); openHistory(h);
+    });
+
+    li.addEventListener('click',function(e){
+      if(skipLongPressFired){skipLongPressFired=false;return;}
+      if(e.target.closest('.del')||e.target.closest('.edit')||e.target.closest('.streak-chip'))return;
+      toggle(h.id);
+    });
     return li;
   }
   function updateCard(h,li){
-    li.querySelector('.streak-chip').textContent='🔥 '+h.streak+' '+plural(h.streak,'день','дня','дней');
+    if(!li)return;
+    var T=today();
+    var isDone=h.last===T;
+    var scheduledToday=isScheduledOn(h,T);
+    var isWeekly=h.schedule&&h.schedule.type==='weekly';
+    var isQuant=h.targetCount>1;
+    var paused=isPausedNow(h);
+
+    li.classList.toggle('done',isDone);
+    li.classList.toggle('skipped',isSkippedToday(h));
+    li.classList.toggle('unscheduled',!scheduledToday && !isWeekly && !paused);
+    li.classList.toggle('negative',!!h.negative);
+    li.classList.toggle('quantitative',isQuant);
+    li.classList.toggle('paused',paused);
+
+    var chip=li.querySelector('.streak-chip');
+    if(isWeekly){
+      var weekDone=weekProgress(h);
+      var perWeek=h.schedule.perWeek||1;
+      chip.textContent='🔥 '+h.streak+' '+plural(h.streak,'неделя','недели','недель')+' · '+weekDone+'/'+perWeek;
+    }else{
+      chip.textContent='🔥 '+h.streak+' '+plural(h.streak,'день','дня','дней');
+    }
+
+    var progressTag=li.querySelector('.progress-tag');
+    if(isQuant){
+      var cur=(h.dailyCounts&&h.dailyCounts[T])||0;
+      var suffix=(cur>=h.targetCount)?' ✓':'';
+      progressTag.textContent=cur+'/'+h.targetCount+(h.unit?' '+h.unit:'')+suffix;
+    }else{
+      progressTag.textContent='';
+    }
+
+    var todayTag=li.querySelector('.today-tag');
+    if(todayTag){
+      todayTag.textContent=h.negative?'сегодня сдержался ✓':'сегодня ✓';
+    }
+
+    var pauseTag=li.querySelector('.pause-tag');
+    if(paused){
+      var until=new Date(h.pauseUntil+'T00:00:00');
+      pauseTag.textContent='⏸ до '+until.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+    }else{
+      pauseTag.textContent='';
+    }
+
+    var sub=li.querySelector('.h-sub');
+
+    var catChip=sub.querySelector('.cat-chip');
+    if(h.category){
+      if(!catChip){catChip=document.createElement('span');catChip.className='cat-chip';sub.appendChild(catChip);}
+      catChip.textContent=h.category;
+    }else if(catChip){catChip.remove();}
+
+    var negTag=sub.querySelector('.neg-tag');
+    if(h.negative){
+      if(!negTag){negTag=document.createElement('span');negTag.className='neg-tag';negTag.textContent='🚫 не делать';sub.appendChild(negTag);}
+    }else if(negTag){negTag.remove();}
+
+    var unschedTag=sub.querySelector('.unscheduled-tag');
+    if(!scheduledToday && !isWeekly && !paused){
+      if(!unschedTag){unschedTag=document.createElement('span');unschedTag.className='unscheduled-tag';unschedTag.textContent='не сегодня';sub.appendChild(unschedTag);}
+    }else if(unschedTag){unschedTag.remove();}
+
+    var noteDot=sub.querySelector('.note-dot');
+    if(h.notes&&h.notes[T]){
+      if(!noteDot){noteDot=document.createElement('span');noteDot.className='note-dot';noteDot.textContent='📝';sub.appendChild(noteDot);}
+    }else if(noteDot){noteDot.remove();}
   }
   function renderAllCards(){
     listEl.innerHTML='';
-    habits.forEach(function(h,i){
+    var filtered=habits.filter(function(h){
+      if(!categoryFilter)return true;
+      return (h.category||'').trim().toLowerCase()===categoryFilter.toLowerCase();
+    });
+    filtered.forEach(function(h,i){
       var li=buildCard(h,true);
       li.style.animationDelay=(i*45)+'ms';
       listEl.appendChild(li);
     });
   }
 
+  /* ---------- фильтры ---------- */
+  function renderFilters(){
+    var fEl=$('#filters'); if(!fEl)return;
+    var cats={};
+    habits.forEach(function(h){
+      var c=(h.category||'').trim();
+      if(c)cats[c]=(cats[c]||0)+1;
+    });
+    var keys=Object.keys(cats);
+    if(keys.length===0){
+      fEl.style.display='none';
+      categoryFilter='';
+      return;
+    }
+    fEl.style.display='flex';
+    fEl.innerHTML='';
+
+    var allChip=document.createElement('button');
+    allChip.type='button';
+    allChip.className='filter-chip'+(categoryFilter===''?' active':'');
+    allChip.textContent='Все ('+habits.length+')';
+    allChip.addEventListener('click',function(){
+      categoryFilter='';
+      renderFilters();
+      renderAllCards();
+      haptic('light');
+    });
+    fEl.appendChild(allChip);
+
+    keys.forEach(function(k){
+      var chip=document.createElement('button');
+      chip.type='button';
+      chip.className='filter-chip'+(categoryFilter===k?' active':'');
+      chip.textContent=k+' ('+cats[k]+')';
+      chip.addEventListener('click',function(){
+        categoryFilter=(categoryFilter===k)?'':k;
+        renderFilters();
+        renderAllCards();
+        haptic('light');
+      });
+      fEl.appendChild(chip);
+    });
+  }
+
+  /* ---------- long-press ---------- */
+  function attachLongPress(el, cb){
+    var t=null, fired=false;
+    function start(e){
+      fired=false;
+      skipLongPressFired=false;
+      if(t)clearTimeout(t);
+      t=setTimeout(function(){fired=true; cb(); t=null;},500);
+    }
+    function cancel(e){
+      if(t){clearTimeout(t);t=null;}
+      if(fired && e && e.type==='touchend' && e.cancelable){
+        e.preventDefault();
+      }
+    }
+    el.addEventListener('touchstart',start,{passive:true});
+    el.addEventListener('touchend',cancel,{passive:false});
+    el.addEventListener('touchmove',cancel,{passive:true});
+    el.addEventListener('touchcancel',cancel);
+    el.addEventListener('mousedown',start);
+    el.addEventListener('mouseup',cancel);
+    el.addEventListener('mouseleave',cancel);
+  }
+
   /* ---------- добавление ---------- */
   function makeHabit(name){
     return {id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
-            name:name.trim(),streak:0,best:0,total:0,history:[],last:null,created:Date.now()};
+            name:name.trim(),streak:0,best:0,total:0,history:[],skips:[],freezes:[],notes:{},moods:{},
+            last:null,created:Date.now(),schedule:{type:'daily',days:[]},
+            negative:false,category:'',targetCount:1,unit:'',dailyCounts:{},
+            pauseStart:null,pauseUntil:null};
   }
   function shakeField(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
+  function maybeShowCollapseHint(){
+    if(habits.length===1){
+      hintOnce('collapse_ui','💡 Совет: заголовки «Неделя», «Активность», «Напоминание» можно сворачивать нажатием',3500);
+    }
+  }
   function doAdd(){
     var input=$('#addInput'), name=input.value.trim(), now=Date.now();
     if(name===dupGuard.name&&now-dupGuard.t<600)return;
@@ -813,9 +1672,11 @@
     }
     dupGuard={name:name,t:now};
     habits.push(makeHabit(name));
-    listEl.appendChild(buildCard(habits[habits.length-1],true));
+    renderAllCards();
+    renderFilters();
     input.value='';input.blur();
     haptic('success');toast('Привычка добавлена ✓');
+    maybeShowCollapseHint();
     persist();updateStats();checkAchievements();
   }
   $('#addBtn').addEventListener('click',function(e){e.preventDefault();doAdd();});
@@ -829,91 +1690,499 @@
       if(item&&!inTracked(item.name))names.push(item.name);
     });
     if(!names.length){closeSheet();return;}
-    names.forEach(function(name,i){
-      var h=makeHabit(name); habits.push(h);
-      var li=buildCard(h,true); li.style.animationDelay=(i*50)+'ms';
-      listEl.appendChild(li);
+    names.forEach(function(name){
+      habits.push(makeHabit(name));
     });
+    renderAllCards();
+    renderFilters();
     var r=confirmBtn.getBoundingClientRect();
     confetti(r.left+r.width/2,r.top,30);
     haptic('success');
     toast('Добавлено привычек: '+names.length);
     selected.clear();
+    maybeShowCollapseHint();
     persist();updateStats();checkAchievements();closeSheet();
+  }
+
+  /* ---------- готовые наборы ---------- */
+  function renderPacks(){
+    var box=$('#packsBox'); if(!box)return;
+    box.innerHTML='';
+    PRESET_PACKS.forEach(function(pack){
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='pack-btn';
+      btn.textContent=pack.label+' ('+pack.items.length+')';
+      btn.addEventListener('click',function(){
+        var added=0;
+        pack.items.forEach(function(name){
+          if(!inTracked(name)){
+            habits.push(makeHabit(name));
+            added++;
+          }
+        });
+        if(added>0){
+          persist();
+          renderAllCards();
+          renderFilters();
+          updateStats();
+          checkAchievements();
+          haptic('success');
+          toast('Добавлено '+added+' привычек из набора «'+pack.label+'»');
+          maybeShowCollapseHint();
+        }else{
+          haptic('error');
+          toast('Все привычки из набора уже есть');
+        }
+      });
+      box.appendChild(btn);
+    });
   }
 
   /* ---------- отметки и серии ---------- */
   function toggle(id){
-    var h=null;for(var i=0;i<habits.length;i++)if(habits[i].id===id)h=habits[i];
+    var h=findHabit(id);
     if(!h)return;
     var li=listEl.querySelector('[data-id="'+id+'"]'), T=today();
-    if(h.last===T){
-      h.streak=Math.max(0,h.streak-1);
-      h.last=h.streak>0?yest():null;
-      unmarkHistory(h);
-      li.classList.remove('done');
-      haptic('light');
+    var wasChecked=false;
+    var target=h.targetCount||1;
+
+    if(target<=1){
+      if(h.last===T){
+        unmarkHistory(h);
+        h.total=Math.max(0,(h.total||0)-1);
+        if(h.skips){var si=h.skips.indexOf(T); if(si>=0)h.skips.splice(si,1);}
+        h.last=lastDoneDate(h);
+        h.streak=recomputeStreak(h);
+        haptic('light');
+      }else{
+        wasChecked=true;
+        if(h.skips){var si=h.skips.indexOf(T); if(si>=0)h.skips.splice(si,1);}
+        applyFreezes(h);
+        markHistory(h);
+        h.total=(h.total||0)+1;
+        h.last=T;
+        h.streak=recomputeStreak(h);
+        if(h.streak>(h.best||0))h.best=h.streak;
+        haptic('success');
+        var r=li.querySelector('.check').getBoundingClientRect();
+        confetti(r.left+r.width/2,r.top+r.height/2,16);
+        var chip=li.querySelector('.streak-chip');
+        chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump');
+        if(h.streak>1&&isScheduledOn(h,T)){
+          setTimeout(function(){
+            var msg=h.negative
+              ? 'Держишься '+h.streak+' '+plural(h.streak,'день','дня','дней')+'! 💪'
+              : 'Серия растёт: '+h.streak+' '+plural(h.streak,'день','дня','дней')+'! 🔥';
+            toast(msg);
+          },1200);
+        }
+      }
     }else{
-      var grows=(h.last===yest());
-      h.streak=grows?h.streak+1:1;
-      if(h.streak>(h.best||0))h.best=h.streak;
-      h.total=(h.total||0)+1;
-      h.last=T;
-      markHistory(h);
-      li.classList.add('done');
-      haptic('success');
-      var r=li.querySelector('.check').getBoundingClientRect();
-      confetti(r.left+r.width/2,r.top+r.height/2,16);
-      var chip=li.querySelector('.streak-chip');
-      chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump');
-      if(grows)setTimeout(function(){
-        toast('Серия растёт: '+h.streak+' '+plural(h.streak,'день','дня','дней')+'! 🔥');
-      },1200);
+      if(!h.dailyCounts)h.dailyCounts={};
+      var cur=h.dailyCounts[T]||0;
+      if(cur>=target){
+        h.dailyCounts[T]=0;
+        unmarkHistory(h);
+        h.total=Math.max(0,(h.total||0)-1);
+        h.last=lastDoneDate(h);
+        h.streak=recomputeStreak(h);
+        haptic('light');
+      }else{
+        h.dailyCounts[T]=cur+1;
+        if(cur+1>=target){
+          wasChecked=true;
+          markHistory(h);
+          h.total=(h.total||0)+1;
+          h.last=T;
+          h.streak=recomputeStreak(h);
+          if(h.streak>(h.best||0))h.best=h.streak;
+          haptic('success');
+          var r=li.querySelector('.check').getBoundingClientRect();
+          confetti(r.left+r.width/2,r.top+r.height/2,20);
+          var chip=li.querySelector('.streak-chip');
+          chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump');
+        }else{
+          haptic('light');
+        }
+      }
     }
+
     updateCard(h,li);persist();updateStats();checkAchievements();
+
+    if(wasChecked){
+      if(h.total===1){
+        hintOnce('long_press','💡 Долгое нажатие на кружок — пропустить день без потери серии',3200);
+      }else if(h.total===3){
+        hintOnce('history','💡 Нажмите на 🔥 на карточке — история за 30 дней и заметки',3200);
+      }else if(h.total===5){
+        hintOnce('edit','💡 Карандаш на карточке — расписание, категория, пауза',3200);
+      }
+    }
   }
+
+  function toggleSkip(id){
+    var h=findHabit(id);
+    if(!h)return;
+    var T=today();
+    if(h.last===T){haptic('error');toast('Сначала отмените выполнение');return;}
+    if(!h.skips)h.skips=[];
+    var idx=h.skips.indexOf(T);
+    var li=listEl.querySelector('[data-id="'+id+'"]');
+    if(idx>=0){
+      h.skips.splice(idx,1);
+      haptic('light');
+      toast('Пропуск отменён');
+    }else{
+      h.skips.push(T);
+      haptic('success');
+      toast('Сегодня пропущено — серия сохранена ⏭');
+    }
+    h.streak=recomputeStreak(h);
+    updateCard(h,li);persist();updateStats();
+  }
+
   function askDelete(id){
-    var h=null;for(var i=0;i<habits.length;i++)if(habits[i].id===id)h=habits[i];
+    var h=findHabit(id);
     if(!h)return;
     var yes=function(){doDelete(id);};
-    if(tg&&tg.showPopup){
-      try{
-        tg.showPopup({
-          title:'Удалить привычку?',
-          message:'«'+h.name+'» и её серия ('+h.streak+' '+plural(h.streak,'день','дня','дней')+') будут удалены.',
-          buttons:[{id:'yes',type:'destructive',text:'Удалить'},{id:'no',type:'cancel',text:'Отмена'}]
-        },function(err,btn){if(!err&&btn==='yes')yes();});
-        return;
-      }catch(e){}
+    var msg='«'+h.name+'» и её серия ('+h.streak+' '+plural(h.streak,'день','дня','дней')+') будут удалены.';
+    if(tg&&tg.showConfirm){
+      try{tg.showConfirm(msg,function(ok){if(ok)yes();});return;}catch(e){}
     }
-    if(confirm('Удалить привычку «'+h.name+'»?'))yes();
+    if(confirm(msg))yes();
   }
   function doDelete(id){
     var li=listEl.querySelector('[data-id="'+id+'"]');
     for(var i=0;i<habits.length;i++)if(habits[i].id===id)habits.splice(i,1);
     if(li){li.classList.add('leaving');setTimeout(function(){li.remove();},260);}
-    haptic('light');persist();updateStats();
+    haptic('light');persist();updateStats();renderFilters();
   }
 
+  /* ---------- история ---------- */
+  function habitStrength(h){
+    var s=h.schedule||{};
+    if(s.type==='weekly'){
+      var done=0;
+      for(var i=0;i<30;i++){
+        var d=new Date(Date.now()-i*864e5);
+        var ds=dstr(d);
+        if(h.history&&h.history.indexOf(ds)>=0)done++;
+      }
+      return done+' раз за 30 дней';
+    }
+    var done=0,scheduled=0;
+    var createdStr=h.created?dstr(new Date(h.created)):null;
+    for(var i=0;i<30;i++){
+      var d=new Date(Date.now()-i*864e5);
+      var ds=dstr(d);
+      if(createdStr&&ds<createdStr)continue;
+      if(!isScheduledOn(h,ds))continue;
+      scheduled++;
+      if(h.history&&h.history.indexOf(ds)>=0)done++;
+    }
+    if(scheduled===0)return '—';
+    return Math.round(done/scheduled*100)+'%';
+  }
+  function openHistory(h){
+    historyHabit=h;
+    historyNoteDate=today();
+    renderHistoryGrid(h);
+    updateHistoryStat(h);
+    updateHistoryNoteUI();
+    renderMoodPicker();
+    $('#historyTitle').textContent=h.name;
+    $('#historySheet').classList.add('show');
+    $('#historyOverlay').classList.add('show');
+    haptic('light');
+  }
+  function renderHistoryGrid(h){
+    var grid=$('#historyGrid'); grid.innerHTML='';
+    var todayD=new Date();
+    var days=[];
+    for(var i=29;i>=0;i--){
+      var d=new Date(todayD.getTime()-i*864e5);
+      var ds=dstr(d);
+      var state='empty';
+      if(h.history&&h.history.indexOf(ds)>=0)state='done';
+      else if(h.skips&&h.skips.indexOf(ds)>=0)state='skip';
+      else if(h.freezes&&h.freezes.indexOf(ds)>=0)state='freeze';
+      days.push({ds:ds,day:d.getDate(),state:state,isToday:ds===today(),
+                 hasNote:!!(h.notes&&h.notes[ds]),
+                 mood:(h.moods&&h.moods[ds])||null});
+    }
+    days.forEach(function(d){
+      var cell=document.createElement('div');
+      cell.className='history-cell '+d.state;
+      if(d.isToday)cell.classList.add('today');
+      if(d.hasNote)cell.classList.add('has-note');
+      if(d.mood)cell.classList.add('has-mood');
+      if(d.ds===historyNoteDate)cell.classList.add('selected');
+      cell.textContent=d.mood ? d.mood : d.day;
+      cell.addEventListener('click',function(){
+        historyNoteDate=d.ds;
+        updateHistoryNoteUI();
+        renderMoodPicker();
+        renderHistoryGrid(historyHabit);
+        haptic('light');
+      });
+      grid.appendChild(cell);
+    });
+  }
+  function renderMoodPicker(){
+    var box=$('#moodPicker');
+    if(!box||!historyHabit)return;
+    box.innerHTML='';
+    var curMood=(historyHabit.moods&&historyHabit.moods[historyNoteDate])||null;
+    MOODS.forEach(function(emoji){
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.className='mood-btn'+(curMood===emoji?' active':'');
+      btn.textContent=emoji;
+      btn.addEventListener('click',function(){
+        if(!historyHabit.moods)historyHabit.moods={};
+        if(historyHabit.moods[historyNoteDate]===emoji){
+          delete historyHabit.moods[historyNoteDate];
+        }else{
+          historyHabit.moods[historyNoteDate]=emoji;
+        }
+        persist();
+        renderMoodPicker();
+        renderHistoryGrid(historyHabit);
+        updateCard(historyHabit,listEl.querySelector('[data-id="'+historyHabit.id+'"]'));
+        haptic('light');
+      });
+      box.appendChild(btn);
+    });
+  }
+  function updateHistoryStat(h){
+    var doneCount=0,skipCount=0,freezeCount=0;
+    var todayD=new Date();
+    for(var i=29;i>=0;i--){
+      var d=new Date(todayD.getTime()-i*864e5);
+      var ds=dstr(d);
+      if(h.history&&h.history.indexOf(ds)>=0)doneCount++;
+      else if(h.skips&&h.skips.indexOf(ds)>=0)skipCount++;
+      else if(h.freezes&&h.freezes.indexOf(ds)>=0)freezeCount++;
+    }
+    var str=habitStrength(h);
+    $('#historyStat').innerHTML=
+      'Выполнено <b style="color:var(--accent)">'+doneCount+'</b> из 30 · '+
+      'Пропущено <b style="color:var(--amber)">'+skipCount+'</b> · '+
+      'Заморожено <b style="color:var(--sky)">'+freezeCount+'</b><br>'+
+      'Лучшая серия <b style="color:var(--amber)">'+h.best+'</b> · '+
+      '💪 Сила привычки: <b style="color:var(--sky)">'+str+'</b>';
+  }
+  function updateHistoryNoteUI(){
+    if(!historyHabit||!historyNoteDate)return;
+    var d=new Date(historyNoteDate+'T00:00:00');
+    var label=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    $('#historyNoteLabel').textContent='📝 Заметка на '+label;
+    var note=(historyHabit.notes&&historyHabit.notes[historyNoteDate])||'';
+    $('#historyNoteInput').value=note;
+  }
+  $('#historyNoteSave').addEventListener('click',function(){
+    if(!historyHabit||!historyNoteDate)return;
+    var val=$('#historyNoteInput').value.trim();
+    if(!historyHabit.notes)historyHabit.notes={};
+    if(val){historyHabit.notes[historyNoteDate]=val;}
+    else{delete historyHabit.notes[historyNoteDate];}
+    persist();
+    haptic('success');
+    toast('Заметка сохранена ✓');
+    renderHistoryGrid(historyHabit);
+    updateHistoryStat(historyHabit);
+    updateCard(historyHabit,listEl.querySelector('[data-id="'+historyHabit.id+'"]'));
+  });
+  function closeHistory(){
+    $('#historySheet').classList.remove('show');
+    $('#historyOverlay').classList.remove('show');
+  }
+  $('#closeHistory').addEventListener('click',closeHistory);
+  $('#historyOverlay').addEventListener('click',closeHistory);
+
+  /* ---------- редактирование ---------- */
+  function openEdit(id){
+    var h=findHabit(id);
+    if(!h)return;
+    editingId=id;
+    $('#editInput').value=h.name;
+    $('#editCategory').value=h.category||'';
+    $('#editNegative').checked=!!h.negative;
+    $('#editTargetCount').value=h.targetCount||1;
+    $('#editUnit').value=h.unit||'';
+    $('#editPauseSelect').value='0';
+
+    var sched=h.schedule||{type:'daily',days:[]};
+    $('#editSchedule').value=sched.type;
+    $('#editDaysRow').hidden=sched.type!=='specific';
+    $('#editPerWeekRow').hidden=sched.type!=='weekly';
+    if(sched.type==='weekly')$('#editPerWeek').value=sched.perWeek||3;
+
+    var dayBtns=$('#editDaysPicker').querySelectorAll('button');
+    dayBtns.forEach(function(btn){
+      btn.classList.toggle('active',(sched.days||[]).indexOf(parseInt(btn.dataset.day,10))>=0);
+    });
+
+    var psEl=$('#pauseStatus');
+    if(isPausedNow(h)){
+      var until=new Date(h.pauseUntil+'T00:00:00');
+      psEl.textContent='⏸ Сейчас на паузе до '+until.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+      psEl.hidden=false;
+    }else{
+      psEl.textContent='';
+      psEl.hidden=true;
+    }
+
+    $('#editSheet').classList.add('show');
+    $('#editOverlay').classList.add('show');
+    haptic('light');
+    setTimeout(function(){$('#editInput').focus();},250);
+  }
+  function closeEdit(){
+    editingId=null;
+    $('#editSheet').classList.remove('show');
+    $('#editOverlay').classList.remove('show');
+  }
+  function saveEdit(){
+    if(!editingId)return;
+    var name=$('#editInput').value.trim();
+    if(!name){haptic('error');toast('Введите название');return;}
+    var h=findHabit(editingId);
+    if(!h){closeEdit();return;}
+
+    if(!sameName(name,h.name)){
+      var exists=habits.some(function(x){return x.id!==editingId&&sameName(x.name,name);});
+      if(exists){haptic('error');toast('Такая привычка уже есть');return;}
+      h.name=name;
+    }
+
+    h.category=$('#editCategory').value.trim();
+    h.negative=$('#editNegative').checked;
+
+    var tc=parseInt($('#editTargetCount').value,10);
+    if(!tc||tc<1)tc=1;
+    if(tc>999)tc=999;
+    h.targetCount=tc;
+    h.unit=$('#editUnit').value.trim();
+
+    var schedType=$('#editSchedule').value;
+    var days=[];
+    var perWeek=3;
+    if(schedType==='specific'){
+      $('#editDaysPicker').querySelectorAll('button.active').forEach(function(b){
+        days.push(parseInt(b.dataset.day,10));
+      });
+      if(days.length===0){
+        haptic('error');
+        toast('Выберите хотя бы один день');
+        return;
+      }
+    }else if(schedType==='weekly'){
+      perWeek=parseInt($('#editPerWeek').value,10)||3;
+      if(perWeek<1)perWeek=1;
+      if(perWeek>7)perWeek=7;
+    }
+
+    var oldType=h.schedule?h.schedule.type:'daily';
+    var oldDays=h.schedule?(h.schedule.days||[]).join(','):'';
+    var oldPW=h.schedule?(h.schedule.perWeek||3):3;
+    var newDays=days.join(',');
+    if(oldType!==schedType||oldDays!==newDays||(schedType==='weekly'&&oldPW!==perWeek)){
+      var newSched={type:schedType,days:days};
+      if(schedType==='weekly')newSched.perWeek=perWeek;
+      h.schedule=newSched;
+      applyFreezes(h);
+      h.streak=recomputeStreak(h);
+      if(h.streak>(h.best||0))h.best=h.streak;
+    }
+
+    var pauseAction=parseInt($('#editPauseSelect').value,10);
+    if(pauseAction===-1){
+      unpauseHabit(h);
+    }else if(pauseAction>0){
+      pauseHabit(h,pauseAction);
+    }
+
+    persist();
+    var li=listEl.querySelector('[data-id="'+editingId+'"]');
+    if(li){
+      li.querySelector('.h-name').textContent=h.name;
+      updateCard(h,li);
+    }
+    haptic('success');toast('Сохранено ✓');
+    renderFilters();
+    updateStats();
+    closeEdit();
+  }
+  $('#editCancel').addEventListener('click',closeEdit);
+  $('#editOverlay').addEventListener('click',closeEdit);
+  $('#editSave').addEventListener('click',saveEdit);
+  $('#editInput').addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();saveEdit();}
+  });
+  $('#editSchedule').addEventListener('change',function(){
+    $('#editDaysRow').hidden=this.value!=='specific';
+    $('#editPerWeekRow').hidden=this.value!=='weekly';
+  });
+  $('#editDaysPicker').addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn)return;
+    btn.classList.toggle('active');
+    haptic('light');
+  });
+
+  /* ---------- празднование ---------- */
+  function showCelebration(){
+    $('#celebration').classList.add('show');
+    haptic('success');
+    setTimeout(function(){
+      var i,count=3;
+      var w=window.innerWidth/2, h=window.innerHeight/2;
+      for(i=0;i<count;i++){
+        (function(k){
+          setTimeout(function(){confetti(w,h,25);},k*280);
+        })(i);
+      }
+    },250);
+  }
+  $('#celebrationClose').addEventListener('click',function(){
+    $('#celebration').classList.remove('show');
+  });
+
+  /* ---------- статистика ---------- */
   function updateStats(){
-    var T=today(),done=0,series=0;
-    habits.forEach(function(h){if(h.last===T)done++;series+=h.streak;});
-    var total=habits.length,p=total?done/total:0;
+    var T=today();
+    var done=0, total=0, series=0;
+    habits.forEach(function(h){
+      series+=h.streak;
+      if(isScheduledOn(h,T)){
+        total++;
+        if(h.last===T)done++;
+      }
+    });
+    var p=total?done/total:0;
     $('#doneCount').textContent=done;
     $('#totalCount').textContent=total;
-    $('#listCount').textContent=total;
+    $('#listCount').textContent=habits.length;
     $('#ringProg').style.strokeDashoffset=CIRC*(1-p);
     $('#ringPct').textContent=Math.round(p*100)+'%';
     $('#flames').textContent='🔥 общая серия: '+series+' '+plural(series,'день','дня','дней');
-    emptyEl.style.display=total?'none':'';
-    updateQuote(false);renderWeek();updateLevel();
+    emptyEl.style.display=habits.length?'none':'';
+    updateQuote(false);
+    renderWeek();
+    renderHeatmap();
+    updateLevel();
     if(total>0&&done===total){
       if(!allDone){
         allDone=true;
         var r=$('#ringProg').getBoundingClientRect();
         confetti(r.left+r.width/2,r.top+r.height/2,42);
         haptic('success');
-        setTimeout(function(){toast('Все привычки выполнены! Отличный день 🎉');},2000);
+        if(celebrationShownDate!==T){
+          celebrationShownDate=T;
+          setTimeout(showCelebration,700);
+        }
       }
     }else{allDone=false;}
   }
@@ -941,7 +2210,17 @@
     if(reminder.enabled)toast('Напоминание включено ⏰');
     persistRem();renderReminder();
   }
-  $('#remSwitch').addEventListener('click',toggleReminder);
+  $('#remSwitch').addEventListener('click',function(e){
+    e.stopPropagation();
+    toggleReminder();
+  });
+  $('#remSwitch').addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      e.stopPropagation();
+      toggleReminder();
+    }
+  });
   $('#remTime').addEventListener('change',function(){
     reminder.time=this.value||'20:00';persistRem();remStatus();
   });
@@ -950,231 +2229,232 @@
     if(!reminder.enabled)return;
     var n=new Date();
     var cur=pad(n.getHours())+':'+pad(n.getMinutes());
-    var doneToday=habits.filter(function(h){return h.last===today();}).length;
-    if(cur===reminder.time&&remFiredDate!==today()&&habits.length>0&&doneToday<habits.length){
-      remFiredDate=today();
-      toast('⏰ Пора отмечать привычки! Осталось: '+(habits.length-doneToday));
+    var T=today();
+    var sched=habits.filter(function(h){return isScheduledOn(h,T);});
+    var pending=sched.filter(function(h){return h.last!==T;});
+    if(cur>=reminder.time&&remFiredDate!==T&&pending.length>0){
+      remFiredDate=T;
+      toast('⏰ Сегодня не отмечено: '+pending.length+' '+plural(pending.length,'привычка','привычки','привычек'));
       haptic('success');
     }
   },20000);
 
-  /* ---------- экспорт / импорт ---------- */
-  function copyText(t,okMsg){
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(t).then(function(){toast(okMsg);},function(){downloadBackup(t);});
-    }else{downloadBackup(t);}
-  }
-  function downloadBackup(t){
-    try{
-      var blob=new Blob([t],{type:'application/json'});
-      var a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download='habit-tracker-backup.json';
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
-      toast('Файл резервной копии создан');
-    }catch(e){toast('Не удалось экспортировать');}
-  }
-  $('#exportBtn').addEventListener('click',function(){
-    var data=JSON.stringify({v:2,exported:new Date().toISOString(),habits:habits,
-                             custom:customCatalog,ach:Array.from(unlocked)},null,2);
-    haptic('light');
-    if(navigator.share){
-      try{
-        navigator.share({title:'Трекер привычек — резервная копия',text:data})
-          .then(function(){},function(){copyText(data,'Скопировано в буфер обмена ✓');});
-        return;
-      }catch(e){}
-    }
-    copyText(data,'Скопировано в буфер обмена ✓');
-  });
-  $('#importBtn').addEventListener('click',function(){$('#importFile').click();});
-  $('#importFile').addEventListener('change',function(){
-    var f=this.files[0]; this.value='';
-    if(!f)return;
-    var rd=new FileReader();
-    rd.onload=function(){
-      try{
-        var data=JSON.parse(rd.result);
-        if(!data||!Array.isArray(data.habits))throw new Error('bad');
-        var added=0,updated=0;
-        data.habits.forEach(function(inc){
-          if(!inc||!inc.name)return;
-          var ex=null;
-          for(var i=0;i<habits.length;i++)if(sameName(habits[i].name,inc.name)){ex=habits[i];break;}
-          if(ex){
-            ex.streak=Math.max(ex.streak||0,inc.streak||0);
-            ex.best=Math.max(ex.best||0,inc.best||0,inc.streak||0);
-            ex.total=Math.max(ex.total||0,inc.total||0);
-            if(ex.streak===inc.streak&&inc.last)ex.last=inc.last;
-            if(Array.isArray(inc.history)){
-              inc.history.forEach(function(dt){if(ex.history.indexOf(dt)<0)ex.history.push(dt);});
-            }
-            updated++;
-          }else{
-            var h=makeHabit(inc.name);
-            h.streak=inc.streak||0;h.best=inc.best||0;h.total=inc.total||0;
-            h.history=Array.isArray(inc.history)?inc.history.slice(-90):[];
-            h.last=inc.last||null;
-            habits.push(h);added++;
-          }
-        });
-        if(Array.isArray(data.custom)){
-          data.custom.forEach(function(c){
-            if(!c||!c.name)return;
-            var exists=customCatalog.some(function(x){return sameName(x.name,c.name);});
-            if(!exists)customCatalog.push({id:c.id||('c'+Date.now().toString(36)),name:c.name,custom:true});
-          });
-        }
-        habits.forEach(normalize);
-        persist();persistCatalog();
-        renderAllCards();updateStats();checkAchievements();
-        haptic('success');
-        toast('Импорт: новых '+added+', обновлено '+updated);
-      }catch(e){
-        haptic('error');toast('Файл не похож на резервную копию');
+  /* ---------- поделиться ---------- */
+  function shareProgress(){
+    var T=today();
+    var done=0,total=0;
+    habits.forEach(function(h){
+      if(isScheduledOn(h,T)){
+        total++;
+        if(h.last===T)done++;
       }
-    };
-    rd.readAsText(f);
-  });
+    });
+    var series=habits.reduce(function(s,h){return s+h.streak;},0);
+    var text='🎯 Мой трекер привычек\n'+
+             '✅ Сегодня: '+done+' из '+total+'\n'+
+             '🔥 Общая серия: '+series+' '+plural(series,'день','дня','дней')+'\n'+
+             '📊 Привычек в списке: '+habits.length+'\n\n'+
+             '🌟 '+BOT_TEXT+'\n'+BOT_LINK;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast('Скопировано в буфер ✓');
+        haptic('success');
+      },function(){
+        toast('Не удалось скопировать');
+      });
+    }else{
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok=document.execCommand('copy');
+        ta.remove();
+        if(ok){toast('Скопировано ✓');haptic('success');}
+        else toast('Не удалось скопировать');
+      }catch(e){
+        toast('Не удалось скопировать');
+      }
+    }
+  }
+  $('#shareBtn').addEventListener('click',shareProgress);
 
   /* ---------- панель выбора ---------- */
-  function groupItems(g,gi){
-    return g.items.map(function(name,i){return {id:'p'+gi+'-'+i,name:name,custom:false};});
-  }
-  function presetItems(){
-    var out=[];
-    PRESET_GROUPS.forEach(function(g,gi){out=out.concat(groupItems(g,gi));});
-    return out;
+  function catalogGroups(){
+    var groups=PRESET_GROUPS.map(function(g,gi){
+      return {
+        label:g.label,
+        items:g.items.map(function(name,idx){
+          return {id:'p'+gi+'_'+idx, name:name};
+        })
+      };
+    });
+    if(customCatalog.length){
+      groups.push({
+        label:'✨ Мои привычки',
+        items:customCatalog.map(function(c){return {id:c.id, name:c.name, custom:true};})
+      });
+    }
+    return groups;
   }
   function findCatalogItem(id){
-    var all=presetItems().concat(customCatalog);
-    for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];
+    var groups=catalogGroups();
+    for(var i=0;i<groups.length;i++){
+      for(var j=0;j<groups[i].items.length;j++){
+        if(groups[i].items[j].id===id)return groups[i].items[j];
+      }
+    }
     return null;
   }
-  function openSheet(){
-    renderSheet();
-    sheetEl.classList.add('show');overlayEl.classList.add('show');
-    haptic('light');
-  }
-  function closeSheet(){
-    sheetEl.classList.remove('show');overlayEl.classList.remove('show');
-    selected.clear();
-  }
-  function updateConfirm(){
+  function updateConfirmBtn(){
     var n=selected.size;
     confirmBtn.disabled=n===0;
-    confirmBtn.textContent=n===0?'Выберите привычки':'Добавить выбранные ('+n+')';
+    confirmBtn.textContent=n===0?'Выберите привычки':'Добавить ('+n+')';
   }
-  function renderSheet(){
+  function renderSheetList(){
     sheetListEl.innerHTML='';
-    function renderGroup(label,items){
-      if(!items.length)return;
-      var g=document.createElement('div');g.className='group-label';g.textContent=label;
-      sheetListEl.appendChild(g);
-      items.forEach(function(item,i){
+    var groups=catalogGroups();
+    var delay=0;
+    groups.forEach(function(g){
+      var label=document.createElement('div');
+      label.className='group-label';
+      label.textContent=g.label;
+      sheetListEl.appendChild(label);
+      g.items.forEach(function(item){
         var tracked=inTracked(item.name);
         var row=document.createElement('div');
-        row.className='pick-row';row.dataset.id=item.id;
-        row.style.animationDelay=(i*35)+'ms';
-        if(selected.has(item.id))row.classList.add('sel');
-        if(tracked)row.classList.add('off');
-        row.innerHTML='<span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="4.5 12.5 10 18 19.5 7"/></svg></span>'+
-                      '<span class="pick-name"></span>'+
-                      (tracked?'<span class="pick-tag">добавлено</span>':'')+
-                      (item.custom&&!tracked?'<button class="pick-del" type="button" aria-label="Убрать из списка">✕</button>':'');
+        row.className='pick-row'+(selected.has(item.id)?' sel':'')+(tracked?' off':'');
+        row.dataset.id=item.id;
+        row.style.animationDelay=(delay+=25)+'ms';
+        row.innerHTML=
+          '<div class="pcheck"><svg viewBox="0 0 24 24"><polyline points="4.5 12.5 10 18 19.5 7"/></svg></div>'+
+          '<div class="pick-name"></div>'+
+          (tracked?'<div class="pick-tag">в списке</div>':'');
         row.querySelector('.pick-name').textContent=item.name;
+        if(item.custom&&!tracked){
+          var del=document.createElement('button');
+          del.type='button'; del.className='pick-del'; del.textContent='✕';
+          del.setAttribute('aria-label','Удалить из списка');
+          del.addEventListener('click',function(e){
+            e.stopPropagation();
+            customCatalog=customCatalog.filter(function(c){return c.id!==item.id;});
+            selected.delete(item.id);
+            persistCatalog();
+            haptic('light');
+            renderSheetList();
+          });
+          row.appendChild(del);
+        }
         if(!tracked){
           row.addEventListener('click',function(){
             if(selected.has(item.id)){selected.delete(item.id);row.classList.remove('sel');}
             else{selected.add(item.id);row.classList.add('sel');}
-            haptic('light');updateConfirm();
-          });
-        }
-        var del=row.querySelector('.pick-del');
-        if(del){
-          del.addEventListener('click',function(e){
-            e.stopPropagation();
-            for(var k=0;k<customCatalog.length;k++)if(customCatalog[k].id===item.id)customCatalog.splice(k,1);
-            selected.delete(item.id);
-            persistCatalog();haptic('light');renderSheet();updateConfirm();
+            haptic('light');
+            updateConfirmBtn();
           });
         }
         sheetListEl.appendChild(row);
       });
-    }
-    PRESET_GROUPS.forEach(function(g,gi){renderGroup(g.label,groupItems(g,gi));});
-    renderGroup('⭐ Мои собственные',customCatalog.slice());
-    updateConfirm();
-  }
-  function doCreate(){
-    var input=$('#createInput'),name=input.value.trim(),now=Date.now();
-    if(name===dupGuard.name&&now-dupGuard.t<600)return;
-    if(!name){haptic('error');toast('Введите название привычки');return;}
-    var exists=presetItems().some(function(p){return sameName(p.name,name);})||
-               customCatalog.some(function(c){return sameName(c.name,name);})||
-               inTracked(name);
-    if(exists){
-      dupGuard={name:name,t:now};haptic('error');
-      toast(inTracked(name)?'Уже в вашем трекере':'Такая привычка уже есть в списке');
-      return;
-    }
-    dupGuard={name:name,t:now};
-    var item={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:name,custom:true};
-    customCatalog.push(item);
-    selected.add(item.id);
-    persistCatalog();
-    input.value='';input.blur();
-    haptic('success');toast('Привычка создана и отмечена ✓');
-    renderSheet();updateConfirm();
-    var rows=sheetListEl.querySelectorAll('.pick-row');
-    if(rows.length)rows[rows.length-1].scrollIntoView({block:'nearest',behavior:'smooth'});
-  }
-  $('#createBtn').addEventListener('click',function(e){e.preventDefault();doCreate();});
-  $('#createInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doCreate();}});
-  $('#createForm').addEventListener('submit',function(e){e.preventDefault();doCreate();});
-
-  $('#openPicker').addEventListener('click',openSheet);
-  $('#emptyCta').addEventListener('click',openSheet);
-  $('#closeSheet').addEventListener('click',closeSheet);
-  overlayEl.addEventListener('click',closeSheet);
-  confirmBtn.addEventListener('click',addSelected);
-
-  /* ---------- инициация ---------- */
-  if(tg){
-    try{
-      tg.ready();tg.expand();
-      if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();
-    }catch(e){}
-  }else{
-    $('#note').hidden=false;
-  }
-  applyTheme();
-  setupGreeting();
-  $('#dateChip').textContent=
-    new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'long'}).format(new Date());
-
-  csGet(KEY_REM,'{"enabled":false,"time":"20:00"}',function(r){
-    if(r&&typeof r==='object'){reminder.enabled=!!r.enabled;reminder.time=r.time||'20:00';}
-    renderReminder();
-  });
-
-  csGet(KEY_ACH,'[]',function(a){
-    if(Array.isArray(a))a.forEach(function(id){unlocked.add(id);});
-    renderBadges();
-  });
-
-  csGet(KEY,'[]',function(data){
-    habits=Array.isArray(data)?data:[];
-    habits.forEach(normalize);
-    renderAllCards();
-    updateStats();
-    allDone=habits.length>0&&habits.every(function(h){return h.last===today();});
-    csGet(KEY_CUSTOM,'[]',function(c){
-      customCatalog=Array.isArray(c)?c:[];
-      if(!habits.length)openSheet();
     });
-  });
+    updateConfirmBtn();
+  }
+  function openSheet(){
+    selected.clear();
+    renderPacks();
+    renderSheetList();
+    sheetEl.classList.add('show');
+    overlayEl.classList.add('show');
+    haptic('light');
+  }
+  function closeSheet(){
+    sheetEl.classList.remove('show');
+    overlayEl.classList.remove('show');
+  }
+  function createCustom(){
+    var inp=$('#createInput'), name=inp.value.trim();
+    if(!name){haptic('error');inp.focus();toast('Введите название');return;}
+    var dup=inTracked(name);
+    if(!dup){
+      catalogGroups().forEach(function(g){
+        g.items.forEach(function(it){if(sameName(it.name,name))dup=true;});
+      });
+    }
+    if(dup){haptic('error');toast('Такая привычка уже есть');return;}
+    var item={
+      id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+      name:name,custom:true
+    };
+    customCatalog.push(item);
+    persistCatalog();
+    inp.value='';
+    selected.add(item.id);
+    renderSheetList();
+    haptic('success');
+    toast('Создано — отметьте её в списке');
+  }
+
+  /* ---------- инициализация ---------- */
+  function init(){
+    applyTheme();
+    setupGreeting();
+    loadHints();
+
+    makeCollapsible('weekPanel','weekToggle',KEY_WEEK,false);
+    makeCollapsible('heatPanel','heatToggle',KEY_HEAT,false);
+    makeCollapsible('helpPanel','helpToggle',KEY_HELP,true);
+    makeCollapsible('reminderPanel','reminderToggle',KEY_REM_COLL,false);
+
+    try{
+      var d=new Date();
+      $('#dateChip').textContent=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    }catch(e){}
+
+    $('#openPicker').addEventListener('click',openSheet);
+    $('#emptyCta').addEventListener('click',openSheet);
+    $('#closeSheet').addEventListener('click',closeSheet);
+    overlayEl.addEventListener('click',closeSheet);
+    confirmBtn.addEventListener('click',addSelected);
+
+    $('#createBtn').addEventListener('click',function(e){e.preventDefault();createCustom();});
+    $('#createInput').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();createCustom();}
+    });
+    $('#createForm').addEventListener('submit',function(e){
+      e.preventDefault();createCustom();
+    });
+
+    csGet(KEY_ACH,'[]',function(ach){
+      try{unlocked=new Set(Array.isArray(ach)?ach:[]);}catch(e){unlocked=new Set();}
+      csGet(KEY_CUSTOM,'[]',function(cat){
+        customCatalog=Array.isArray(cat)?cat:[];
+        csGet(KEY_REM,'{"enabled":false,"time":"20:00"}',function(rem){
+          if(rem&&typeof rem==='object'){
+            reminder.enabled=!!rem.enabled;
+            reminder.time=rem.time||'20:00';
+          }
+          csGet(KEY,'[]',function(data){
+            habits=Array.isArray(data)?data:[];
+            habits.forEach(normalize);
+            var T=today();
+            if(habits.length&&habits.every(function(h){return h.last===T;})){
+              celebrationShownDate=T;
+            }
+            renderBadges();
+            renderReminder();
+            renderFilters();
+            renderAllCards();
+            updateStats();
+
+            if(habits.length===0){
+              hintOnce('welcome','👋 Нажмите «📋 Выбрать привычки», чтобы добавить первую',1200);
+            }
+          });
+        });
+      });
+    });
+  }
+
+  init();
 })();
 </script>
 </body>
